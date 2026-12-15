@@ -7,10 +7,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Change these values if you use another Region or stack name.
+# Change these values if you use another Region, stack name or template file.
 env:
   AWS_REGION: ap-south-1
   STACK_NAME: my-lab-stack
+  TEMPLATE_FILE: template.yml
 
 jobs:
   deploy:
@@ -30,7 +31,7 @@ jobs:
         run: |
           aws cloudformation deploy \
             --stack-name "$STACK_NAME" \
-            --template-file template.yml \
+            --template-file "$TEMPLATE_FILE" \
             --no-fail-on-empty-changeset
 
       - name: Show what was created
